@@ -1,0 +1,559 @@
+{
+ "updated": "2026-12-09T19:54:36.962Z",
+ "source": "https://baza.polskitaniec.org/cal/",
+ "comps": [
+  {
+   "id": 50001079,
+   "source": "pzst",
+   "name": "VI Drawski Turniej Tańca Sportowego pod Patronatem Burmistrza Drawska Pomorskiego",
+   "dateStart": "2026-12-12",
+   "dateEnd": "2026-12-12",
+   "city": "Drawsko Pomorskie",
+   "venues": [
+    {
+     "name": "Sala gimnastyczna SP nr 1 w Drawsku Pomorskim",
+     "address": "ul.Obrońców Westerplatte 13",
+     "zip": "78-500",
+     "city": "Drawsko Pomorskie",
+     "lat": 53.53799,
+     "lng": 15.81385
+    }
+   ],
+   "url": "https://baza.polskitaniec.org/reg/50001079",
+   "judgesUrl": "https://baza.polskitaniec.org/reg/50001079/judges",
+   "scrutineers": [
+    {
+     "name": "Krzysztof Cedro",
+     "role": "Główny skrutiner",
+     "city": "",
+     "org": "",
+     "lic": "PZST-ALL-MARX, PZST-ALL-SCR-I"
+    },
+    {
+     "name": "Paweł Pietkiewicz",
+     "role": "Stażysta",
+     "city": "Szczecin",
+     "org": "ZZTS",
+     "lic": "PZST-ALL-SCR-II (Stażysta)"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "id": 50001080,
+   "source": "pzst",
+   "name": "XIX OTTS LATINO CAFE CUP 2026",
+   "dateStart": "2026-12-12",
+   "dateEnd": "2026-12-12",
+   "city": "Kowale k. Gdańska",
+   "venues": [
+    {
+     "name": "Szkoła Podstawowa",
+     "address": "Apollina 7",
+     "zip": "80-180",
+     "city": "Kowale",
+     "lat": 54.30716,
+     "lng": 18.56996
+    }
+   ],
+   "url": "https://baza.polskitaniec.org/reg/50001080",
+   "judgesUrl": "https://baza.polskitaniec.org/reg/50001080/judges",
+   "scrutineers": [
+    {
+     "name": "Jarosław Grunt",
+     "role": "Główny skrutiner",
+     "city": "Kwidzyn",
+     "org": "PZTS",
+     "lic": "PZST-ALL-MARX, PZST-ALL-SCR-I, WDSF-Scrutiny-A"
+    },
+    {
+     "name": "Krzysztof Ślizewski",
+     "role": "Skrutiner",
+     "city": "Rumia",
+     "org": "PZTS",
+     "lic": "PZST-ALL-MARX, PZST-ALL-SCR-I, WDSF-Scrutiny-A"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "id": 50001121,
+   "source": "pzst",
+   "name": "Puchar Regionów Polski Południowej",
+   "dateStart": "2026-12-12",
+   "dateEnd": "2026-12-12",
+   "city": "Wrocław",
+   "venues": [
+    {
+     "name": "Hala Sportowa SP 47",
+     "address": "ul. Januszowicka 35-37",
+     "zip": "53-135",
+     "city": "Wrocław",
+     "lat": 51.08136,
+     "lng": 17.01223
+    }
+   ],
+   "url": "https://baza.polskitaniec.org/reg/50001121",
+   "judgesUrl": "https://baza.polskitaniec.org/reg/50001121/judges",
+   "scrutineers": [
+    {
+     "name": "Dorota Gołębiowska",
+     "role": "Główny skrutiner",
+     "city": "Bydgoszcz",
+     "org": "KPZTS",
+     "lic": "PZST-ALL-MARX, PZST-ALL-SCR-I, WDSF-Scrutiny-B"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "id": 50001164,
+   "source": "pzst",
+   "name": "XXIX Mikołajkowy Ogólnopolski Turniej Tańca Sportowego o Puchar Marszałka Województwa Podlaskiego i Burmistrza Augustowa",
+   "dateStart": "2026-12-13",
+   "dateEnd": "2026-12-13",
+   "city": "Augustów",
+   "venues": [
+    {
+     "name": "Hala sportowa SP 4",
+     "address": "Konopnickiej 5",
+     "zip": "16-300",
+     "city": "Augustów",
+     "lat": 53.84852,
+     "lng": 22.99335
+    }
+   ],
+   "url": "https://baza.polskitaniec.org/reg/50001164",
+   "judgesUrl": "https://baza.polskitaniec.org/reg/50001164/judges",
+   "scrutineers": [
+    {
+     "name": "Andrzej Bondar",
+     "role": "Główny skrutiner",
+     "city": "Białystok",
+     "org": "PZT",
+     "lic": "PZST-ALL-MARX, PZST-ALL-SCR-I"
+    },
+    {
+     "name": "Rafał Kowalewski",
+     "role": "Skrutiner",
+     "city": "Warszawa",
+     "org": "MZTS",
+     "lic": "PZST-ALL-MARX, PZST-ALL-SCR-I"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "id": 50001120,
+   "source": "pzst",
+   "name": "Mistrzostwa Polski Solo",
+   "dateStart": "2026-12-13",
+   "dateEnd": "2026-12-13",
+   "city": "Szczecin",
+   "venues": [
+    {
+     "name": "Hala Sportowa przy Szkole Podstawowej nr 35 w Szczecinie",
+     "address": "ul. Świętoborzyców 40",
+     "zip": "71-665",
+     "city": "Szczecin",
+     "lat": 53.4502,
+     "lng": 14.55841
+    }
+   ],
+   "url": "https://baza.polskitaniec.org/reg/50001120",
+   "judgesUrl": "https://baza.polskitaniec.org/reg/50001120/judges",
+   "scrutineers": [
+    {
+     "name": "Paweł Kozłowski",
+     "role": "Główny skrutiner",
+     "city": "Szczecin",
+     "org": "ZZTS",
+     "lic": "PZST-ALL-MARX, PZST-ALL-SCR-I, WDSF-Scrutiny-A"
+    },
+    {
+     "name": "Krzysztof Cedro",
+     "role": "Skrutiner",
+     "city": "",
+     "org": "",
+     "lic": "PZST-ALL-MARX, PZST-ALL-SCR-I"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "id": 50000031,
+   "source": "ztn",
+   "name": "Skierniewice Dance Cup",
+   "dateStart": "2026-12-19",
+   "dateEnd": "2026-12-20",
+   "city": "Skierniewice",
+   "venues": [
+    {
+     "name": "Hala sportowa OSiR w Skierniewicach",
+     "address": "ul. Pomologiczna 8",
+     "zip": "96-100",
+     "city": "Skierniewice",
+     "lat": 51.96324,
+     "lng": 20.15034
+    }
+   ],
+   "url": "https://baza.taniec-nowoczesny.pl/reg/50000031",
+   "judgesUrl": "https://baza.taniec-nowoczesny.pl/reg/50000031/judges",
+   "scrutineers": [],
+   "status": "nie opublikowano"
+  },
+  {
+   "id": 50001147,
+   "source": "pzst",
+   "name": "PUCHAR POLSKI STAGE DANCE",
+   "dateStart": "2026-12-19",
+   "dateEnd": "2026-12-20",
+   "city": "Skierniewice",
+   "venues": [
+    {
+     "name": "Hala Sportowa OSiR w Skierniewicach",
+     "address": "ul. Pomologiczna 8",
+     "zip": "96-100",
+     "city": "Skierniewice",
+     "lat": 51.96324,
+     "lng": 20.15034
+    }
+   ],
+   "url": "https://baza.polskitaniec.org/reg/50001147",
+   "judgesUrl": "https://baza.polskitaniec.org/reg/50001147/judges",
+   "scrutineers": [
+    {
+     "name": "Piotr Czyżyk",
+     "role": "Główny skrutiner",
+     "city": "Elbląg",
+     "org": "WMZST",
+     "lic": "PZST-ALL-MARX, PZST-ALL-SCR-I, WDSF-Scrutiny-A"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "id": 50001110,
+   "source": "pzst",
+   "name": "SALT CUP 2026 - DSEGP SUPERFINAL 2026",
+   "dateStart": "2026-12-19",
+   "dateEnd": "2026-12-19",
+   "city": "Wieliczka k. Krakowa",
+   "venues": [
+    {
+     "name": "Kopalnia Soli - Komora Warszawa",
+     "address": "ul. Daniłowicza",
+     "zip": "32-020",
+     "city": "Wieliczka",
+     "lat": 49.97324,
+     "lng": 20.06931
+    }
+   ],
+   "url": "https://baza.polskitaniec.org/reg/50001110",
+   "judgesUrl": "https://baza.polskitaniec.org/reg/50001110/judges",
+   "scrutineers": [
+    {
+     "name": "Andrzej Bondar",
+     "role": "Skrutiner",
+     "city": "Białystok",
+     "org": "PZT",
+     "lic": "PZST-ALL-MARX, PZST-ALL-SCR-I"
+    },
+    {
+     "name": "Jarosław Grunt",
+     "role": "Skrutiner",
+     "city": "Kwidzyn",
+     "org": "PZTS",
+     "lic": "PZST-ALL-MARX, PZST-ALL-SCR-I, WDSF-Scrutiny-A"
+    }
+   ],
+   "status": "ok"
+  },
+  {
+   "id": 50001107,
+   "source": "pzst",
+   "name": "Mistrzostwa Polski w Kombinacji 10 Tańców",
+   "dateStart": "2027-02-27",
+   "dateEnd": "2027-02-28",
+   "city": "Kwidzyn",
+   "venues": [
+    {
+     "name": "Kompleks Widowiskowo – Sportowy",
+     "address": "Wiejska 1A",
+     "zip": "82-500",
+     "city": "Kwidzyn",
+     "lat": 53.71994,
+     "lng": 18.93611
+    }
+   ],
+   "url": "https://baza.polskitaniec.org/reg/50001107",
+   "judgesUrl": "https://baza.polskitaniec.org/reg/50001107/judges",
+   "scrutineers": [],
+   "status": "nie opublikowano"
+  },
+  {
+   "id": 50001102,
+   "source": "pzst",
+   "name": "Smooth Cup WDSF",
+   "dateStart": "2027-03-13",
+   "dateEnd": "2027-03-13",
+   "city": "Przywidz",
+   "venues": [
+    {
+     "name": "Arena Przywidz",
+     "address": "Szkolna 1",
+     "zip": "83-047",
+     "city": "Przywidz",
+     "lat": 54.19668,
+     "lng": 18.32666
+    }
+   ],
+   "url": "",
+   "judgesUrl": "",
+   "scrutineers": [],
+   "status": "nie opublikowano"
+  },
+  {
+   "id": 50001090,
+   "source": "pzst",
+   "name": "MISTRZOSTWA POLSKI W TAŃCACH STANDARDOWYCH I LATYNOAMERYKAŃSKICH",
+   "dateStart": "2027-03-20",
+   "dateEnd": "2027-03-21",
+   "city": "Szczecin",
+   "venues": [
+    {
+     "name": "Hala Sportowa przy Szkole Podstawowej nr 35",
+     "address": "ul. Świętoborzybów 40",
+     "zip": "71-665",
+     "city": "Szczecin",
+     "lat": 53.4502,
+     "lng": 14.55841
+    }
+   ],
+   "url": "",
+   "judgesUrl": "",
+   "scrutineers": [],
+   "status": "nie opublikowano"
+  },
+  {
+   "id": 50001052,
+   "source": "pzst",
+   "name": "HASTON CUP 2027",
+   "dateStart": "2027-04-03",
+   "dateEnd": "2027-04-04",
+   "city": "Wrocław",
+   "venues": [
+    {
+     "name": "Haston City Hotel",
+     "address": "ul. Irysowa 1-3",
+     "zip": "51-117",
+     "city": "Wrocław",
+     "lat": 51.15345,
+     "lng": 17.02488
+    }
+   ],
+   "url": "https://baza.polskitaniec.org/reg/50001052",
+   "judgesUrl": "https://baza.polskitaniec.org/reg/50001052/judges",
+   "scrutineers": [],
+   "status": "nie opublikowano"
+  },
+  {
+   "id": 50001139,
+   "source": "pzst",
+   "name": "PUCHAR POLSKI JUIORÓW STARSZYCH XXI Nowogardzkie Spotkania Taneczne o Puchar Burmistrza Nowogardu",
+   "dateStart": "2027-04-10",
+   "dateEnd": "2027-04-10",
+   "city": "Nowogard",
+   "venues": [
+    {
+     "name": "Hala Sportowa ZSO w Nowogardzie",
+     "address": "Bohaterów Warszawy 78",
+     "zip": "72-200",
+     "city": "Nowogard",
+     "lat": 53.66283,
+     "lng": 15.1357
+    }
+   ],
+   "url": "",
+   "judgesUrl": "",
+   "scrutineers": [],
+   "status": "nie opublikowano"
+  },
+  {
+   "id": 50001065,
+   "source": "pzst",
+   "name": "Puchar Polski Młodzież / U21, VI Ogólnopolski Turniej Tańca Sportowego PASJONAT 2027 o Puchar Burmistrza Miasta Łowicz",
+   "dateStart": "2027-04-10",
+   "dateEnd": "2027-04-11",
+   "city": "Łowicz",
+   "venues": [
+    {
+     "name": "Ośrodek Sportu i Rekreacji w Łowiczu",
+     "address": "ul. Jana Pawła II 3",
+     "zip": "99-400",
+     "city": "Łowicz",
+     "lat": 52.10373,
+     "lng": 19.9344
+    }
+   ],
+   "url": "",
+   "judgesUrl": "",
+   "scrutineers": [],
+   "status": "nie opublikowano"
+  },
+  {
+   "id": 50001093,
+   "source": "pzst",
+   "name": "Puchar Polski Par Młodzieżowych i Dorosłych V Ogólnopolski Turniej Tańca Towarzyskiego King Dance Cup  ",
+   "dateStart": "2027-04-24",
+   "dateEnd": "2027-04-24",
+   "city": "Koszalin",
+   "venues": [
+    {
+     "name": "Hala Widowiskowo - Sportowa",
+     "address": "Śniadeckich 4",
+     "zip": "75-453",
+     "city": "Koszalin",
+     "lat": 54.20599,
+     "lng": 16.20215
+    }
+   ],
+   "url": "",
+   "judgesUrl": "",
+   "scrutineers": [],
+   "status": "nie opublikowano"
+  },
+  {
+   "id": 50001144,
+   "source": "pzst",
+   "name": "GDAŃSK DANCE FESTIVAL - PUCHAR POLSKI, VII OTTS o Puchar Rektora Politechniki Gdańskiej",
+   "dateStart": "2027-05-22",
+   "dateEnd": "2027-05-23",
+   "city": "Gdańsk",
+   "venues": [
+    {
+     "name": "Centrum Sportu Akademickiego Politechniki Gdańskiej",
+     "address": "Aleja Zwycięstwa 12",
+     "zip": "80-219",
+     "city": "Gdańsk",
+     "lat": 54.36926,
+     "lng": 18.63162
+    }
+   ],
+   "url": "",
+   "judgesUrl": "",
+   "scrutineers": [],
+   "status": "nie opublikowano"
+  },
+  {
+   "id": 50001118,
+   "source": "pzst",
+   "name": "MAZOVIA CUP",
+   "dateStart": "2027-06-12",
+   "dateEnd": "2027-06-13",
+   "city": "Rusiec k. Warszawy",
+   "venues": [
+    {
+     "name": "Hala Sportowa SP w Ruścu",
+     "address": "Osiedlowa 72",
+     "zip": "05-830",
+     "city": "Rusiec k. Warszawy",
+     "lat": 52.0633,
+     "lng": 20.78695
+    }
+   ],
+   "url": "",
+   "judgesUrl": "",
+   "scrutineers": [],
+   "status": "nie opublikowano"
+  },
+  {
+   "id": 50001078,
+   "source": "pzst",
+   "name": "TOP DANCE OPEN 2027",
+   "dateStart": "2027-10-09",
+   "dateEnd": "2027-10-10",
+   "city": "Raszyn k. Warszawy",
+   "venues": [
+    {
+     "name": "Hala Sportowo-Widowiskowa Centrum Sportu Raszyn",
+     "address": "Sportowa 30",
+     "zip": "05-090",
+     "city": "Raszyn k. Warszawy",
+     "lat": 52.15467,
+     "lng": 20.92544
+    }
+   ],
+   "url": "",
+   "judgesUrl": "",
+   "scrutineers": [],
+   "status": "nie opublikowano"
+  },
+  {
+   "id": 50001108,
+   "source": "pzst",
+   "name": "Mistrzostwa Świata Senior III 10T - Mistrzostwa Europy Senior II Standard - Puchar Polski 2026",
+   "dateStart": "2027-10-16",
+   "dateEnd": "2027-10-17",
+   "city": "Kwidzyn",
+   "venues": [
+    {
+     "name": "Kompleks Widowiskowo – Sportowy",
+     "address": "Wiejska 1A",
+     "zip": "82-500",
+     "city": "Kwidzyn",
+     "lat": 53.71994,
+     "lng": 18.93611
+    }
+   ],
+   "url": "",
+   "judgesUrl": "",
+   "scrutineers": [],
+   "status": "nie opublikowano"
+  },
+  {
+   "id": 50001159,
+   "source": "pzst",
+   "name": "Międzynarodowy Festiwal Tańca BALTIC CUP - Polish Open Championships",
+   "dateStart": "2027-10-22",
+   "dateEnd": "2027-10-24",
+   "city": "Elbląg",
+   "venues": [
+    {
+     "name": "Hala Sportowo-Widowiskowa w Elblągu",
+     "address": "ul. Grunwaldzka 135",
+     "zip": "82-300",
+     "city": "Elbląg",
+     "lat": 54.17192,
+     "lng": 19.41518
+    }
+   ],
+   "url": "",
+   "judgesUrl": "",
+   "scrutineers": [],
+   "status": "nie opublikowano"
+  },
+  {
+   "id": 50001109,
+   "source": "pzst",
+   "name": "Mistrzostwa Polski Juniorów Młodszych i Mistrzostwa Polski Dzieci w stylach tanecznych 2027",
+   "dateStart": "2027-11-06",
+   "dateEnd": "2027-11-07",
+   "city": "Kraków",
+   "venues": [
+    {
+     "name": "Hala Sportowa przy Szkole Podstawowej nr 89 w Krakowie",
+     "address": "Piastów 34A, 31-626 Kraków",
+     "zip": "31-626",
+     "city": "Kraków",
+     "lat": 50.06195,
+     "lng": 19.93686
+    }
+   ],
+   "url": "",
+   "judgesUrl": "",
+   "scrutineers": [],
+   "status": "nie opublikowano"
+  }
+ ]
+}

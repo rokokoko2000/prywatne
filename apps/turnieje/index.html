@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Turnieje i skrutinerzy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#7a2faa">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--tx:#1c1c1a;--mu:#6b6b66;--bd:#d8d8d2;--ac:#1f5fbf;--ok:#17703a;--wa:#9a6700;--chip:#eef2fb}
+@media(prefers-color-scheme:dark){:root{--bg:#171716;--card:#222221;--tx:#ececE8;--mu:#a0a09a;--bd:#3a3a37;--ac:#6ea0f0;--ok:#5fcf8a;--wa:#e0b44a;--chip:#26314a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+main{max-width:900px;margin:0 auto;padding:16px}
+a{color:var(--ac)}
+.home{display:inline-block;margin:0 0 10px;text-decoration:none;font-size:14px}
+h1{font-size:22px;margin:0 0 12px}
+h2{font-size:16px;margin:0 0 10px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{font:inherit;background:transparent;color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:8px 14px;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pn{display:none}.pn.on{display:block}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:4px}
+input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:8px 9px;width:100%}
+.btn{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.g{background:#555}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.note{font-size:13px;color:var(--mu)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:12px}
+.bar label:first-child{flex:1 1 240px}
+.bar label{flex:0 1 210px}
+.chk{flex-direction:row;align-items:center;gap:6px;font-size:13px;color:var(--tx)}.chk input{width:auto}
+.day{font-size:13px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.03em;margin:16px 0 6px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.card .city{font-size:17px;font-weight:700}
+.card .ven{font-size:13px;color:var(--mu)}
+.card .nm{font-size:13px;margin:4px 0 8px}
+.sc{display:flex;flex-direction:column;gap:4px}
+.p{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.p b{font-weight:600}
+.tag{font-size:11px;border-radius:999px;padding:1px 8px;background:var(--chip);color:var(--ac);white-space:nowrap}
+.tag.m{background:var(--ac);color:#fff}
+.tag.s{background:transparent;border:1px solid var(--bd);color:var(--mu)}
+.mu{color:var(--mu);font-size:12px}
+.none{color:var(--wa);font-size:13px}
+.lnk{font-size:12px;margin-top:8px;display:flex;gap:12px;flex-wrap:wrap}
+.per h3{font-size:16px;margin:0}
+.per ul{margin:6px 0 0;padding-left:18px}.per li{margin:3px 0;font-size:14px}
+mark{background:#ffe58a;color:inherit;border-radius:2px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.sum div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.sum b{display:block;font-size:20px}.sum span{font-size:12px;color:var(--mu)}
+.dist{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd)}
+.dist b{font-size:18px}
+.when{font-size:13px;font-weight:700;color:var(--ac)}
+.who{font-size:13px;color:var(--mu);margin-top:4px}
+details.past{margin-top:18px}details.past summary{cursor:pointer;font-weight:600;margin-bottom:8px}
+.ok{color:var(--ok);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<a class="home" href="../../">← Wszystkie aplikacje</a>
+<h1>Turnieje i skrutinerzy</h1>
+
+<nav class="tabs"><button id="t1" onclick="tab(1)">Strona źródłowa</button><button id="t3" class="on" onclick="tab(3)">Moje turnieje</button><button id="t2" onclick="tab(2)">Turnieje i skrutinerzy</button></nav>
+
+<div class="pn" id="p1">
+<section>
+  <h2>Adres strony internetowej</h2>
+  <label>Adres strony<input id="url" inputmode="url" autocomplete="url"></label>
+  <div class="row">
+    <a class="btn" id="open" href="#" target="_blank" rel="noopener">Otwórz stronę</a>
+    <button class="btn g" onclick="resetUrl()">Przywróć domyślny</button>
+  </div>
+  <p class="note">Lista turniejów i skrutinerów jest pobierana z kalendarza Polskiego Związku Sportu Tanecznego (baza.polskitaniec.org/cal) – tego samego, który wyświetla strona polskitaniec.org/169,kalendarz – oraz z zakładek „Sędziowie” poszczególnych turniejów.</p>
+</section>
+<section>
+  <h2>Moje dane</h2>
+  <div style="display:grid;gap:10px">
+    <label>Imię i nazwisko (jak w bazie PZST)<input id="me" list="names" autocomplete="name"><datalist id="names"></datalist></label>
+    <label>Adres domu (od niego liczona jest odległość)<input id="home" autocomplete="street-address" placeholder="np. ul. Długa 5, Warszawa"></label>
+  </div>
+  <div class="row"><button class="btn" onclick="saveMe()">Zapisz</button></div>
+  <p class="note" id="homeinfo"></p>
+  <p class="note">Te dane zapisują się tylko na tym urządzeniu. Położenie adresu ustala serwis OpenStreetMap, a trasę dojazdu – serwis OSRM.</p>
+</section>
+<section>
+  <h2>Dane w aplikacji</h2>
+  <p id="info" class="note">Wczytywanie…</p>
+  <div class="row">
+    <button class="btn" onclick="load(true)">Odśwież listę</button>
+    <a class="btn g" id="gh" href="#" target="_blank" rel="noopener" style="display:none">Pobierz najnowsze dane teraz (GitHub)</a>
+  </div>
+  <p class="note">Dane odświeżają się automatycznie codziennie rano. „Pobierz najnowsze dane teraz” otwiera GitHub – kliknij tam „Run workflow”, a po 1–2 minutach „Odśwież listę”.</p>
+</section>
+</div>
+
+<div class="pn on" id="p3">
+<div id="mine"><p class="note">Wczytywanie…</p></div>
+</div>
+
+<div class="pn" id="p2">
+<div class="bar">
+  <label>Szukaj (miasto, turniej, skrutiner)<input id="q" type="search" oninput="draw()"></label>
+  <label>Widok<select id="v" onchange="draw()"><option value="m">Według miejsc turniejów</option><option value="s">Według skrutinerów</option></select></label>
+  <label class="chk"><input type="checkbox" id="all" checked onchange="draw()"> Pokaż turnieje bez skrutinerów</label>
+</div>
+<div id="out"><p class="note">Wczytywanie…</p></div>
+</div>
+</main>
+
+<script>
+var DEF = "https://polskitaniec.org/169,kalendarz", D = null;
+var $ = function (i) { return document.getElementById(i) };
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] }) }
+function tab(k) { if (k === 3) mine(); [1, 2, 3].forEach(function (i) { $("p" + i).classList.toggle("on", i === k); $("t" + i).classList.toggle("on", i === k) }) }
+
+/* adres strony */
+function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { } }
+function setUrl(u) { $("url").value = u; var h = /^https?:\/\//i.test(u) ? u : "https://" + u; $("open").href = h; ls("turnieje_url", u) }
+function resetUrl() { setUrl(DEF) }
+$("url").addEventListener("input", function () { setUrl(this.value.trim()) });
+setUrl(ls("turnieje_url") || DEF);
+
+/* link do ręcznego uruchomienia pobierania na GitHubie */
+(function () { var m = location.hostname.match(/^([^.]+)\.github\.io$/i); if (!m) return; var repo = location.pathname.split("/").filter(Boolean)[0];
+  $("gh").href = "https://github.com/" + m[1] + "/" + (repo || m[1] + ".github.io") + "/actions/workflows/turnieje.yml"; $("gh").style.display = "" })();
+
+/* daty */
+var DN = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"];
+function pd(s) { var a = String(s).split("-"); return new Date(+a[0], +a[1] - 1, +a[2]) }
+function fd(s) { if (!s) return ""; var d = pd(s); return String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + d.getFullYear() }
+function range(c) { return c.dateEnd && c.dateEnd !== c.dateStart ? fd(c.dateStart) + " – " + fd(c.dateEnd) : fd(c.dateStart) }
+
+function load(force) {
+  $("info").textContent = "Wczytywanie…";
+  fetch("../../data/turnieje.json" + (force ? "?t=" + Date.now() : ""), { cache: force ? "no-store" : "default" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() })
+    .then(function (d) { D = d; info(); names(); draw(); mine() })
+    .catch(function (e) { $("info").textContent = "Nie udało się wczytać danych (" + e.message + ")."; $("out").innerHTML = '<p class="none">Brak danych. Sprawdź połączenie z internetem.</p>' });
+}
+function names() { var set = {}; D.comps.forEach(function (c) { c.scrutineers.forEach(function (s) { set[s.name] = 1 }) }); $("names").innerHTML = Object.keys(set).sort(function (a, b) { return a.localeCompare(b, "pl") }).map(function (n) { return '<option value="' + esc(n) + '">' }).join("") }
+function info() {
+  var u = new Date(D.updated), n = D.comps.length, k = D.comps.filter(function (c) { return c.scrutineers.length }).length;
+  $("info").innerHTML = "Ostatnia aktualizacja: <b>" + u.toLocaleString("pl-PL", { dateStyle: "long", timeStyle: "short" }) + "</b><br>Turniejów w kalendarzu: <b>" + n + "</b>, w tym z przypisanymi skrutinerami: <b>" + k + "</b>.";
+}
+
+function hl(s, q) { s = esc(s); if (!q) return s; var i = s.toLowerCase().indexOf(esc(q).toLowerCase()); return i < 0 ? s : s.slice(0, i) + "<mark>" + s.slice(i, i + q.length) + "</mark>" + s.slice(i + q.length) }
+function hay(c) { return [c.city, c.name].concat(c.venues.map(function (v) { return v.name + " " + v.address + " " + v.city })).concat(c.scrutineers.map(function (s) { return s.name + " " + s.city })).join(" ").toLowerCase() }
+function roleTag(r) { if (!r) return ""; var cls = /główny/i.test(r) ? "tag m" : /staż/i.test(r) ? "tag s" : "tag"; return '<span class="' + cls + '">' + esc(r) + "</span>" }
+function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") }
+
+function draw() {
+  if (!D) return;
+  var q = $("q").value.trim(), ql = q.toLowerCase(), all = $("all").checked, t = today();
+  var list = D.comps.filter(function (c) { return (c.dateEnd || c.dateStart) >= t })
+    .filter(function (c) { return all || c.scrutineers.length })
+    .filter(function (c) { return !ql || hay(c).indexOf(ql) >= 0 })
+    .sort(function (a, b) { return a.dateStart.localeCompare(b.dateStart) || a.city.localeCompare(b.city, "pl") });
+  if (!list.length) { $("out").innerHTML = '<p class="note">Nic nie pasuje do wyszukiwania.</p>'; return }
+  $("out").innerHTML = $("v").value === "s" ? byPerson(list, ql, q) : byPlace(list, q);
+}
+
+function byPlace(list, q) {
+  var h = "", last = "";
+  list.forEach(function (c) {
+    if (c.dateStart !== last) { last = c.dateStart; h += '<div class="day">' + DN[pd(c.dateStart).getDay()] + " " + fd(c.dateStart) + "</div>" }
+    var v = c.venues[0];
+    h += '<div class="card"><div class="city">' + hl(c.city, q) + "</div>"
+      + (v ? '<div class="ven">' + hl(v.name, q) + (v.address ? ", " + esc(v.address) : "") + (v.zip || v.city ? ", " + esc((v.zip + " " + v.city).trim()) : "") + "</div>" : "")
+      + '<div class="nm">' + hl(c.name, q) + ' <span class="mu">· ' + range(c) + "</span></div>"
+      + (c.scrutineers.length
+        ? '<div class="sc">' + c.scrutineers.map(function (s) { return '<div class="p"><b>' + hl(s.name, q) + "</b>" + roleTag(s.role) + (s.city || s.org ? '<span class="mu">' + esc(s.city) + (s.org ? " [" + esc(s.org) + "]" : "") + "</span>" : "") + "</div>" }).join("") + "</div>"
+        : '<div class="none">Skrutinerzy jeszcze nie zostali opublikowani.</div>')
+      + '<div class="lnk">' + (c.judgesUrl ? '<a href="' + esc(c.judgesUrl) + '" target="_blank" rel="noopener">Sędziowie i skrutinerzy</a>' : "") + (c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">Strona turnieju</a>' : "") + "</div></div>";
+  });
+  return h;
+}
+
+function plT(k) { return k === 1 ? "turniej" : (k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 12 || k % 100 > 14)) ? "turnieje" : "turniejów" }
+function byPerson(list, ql, q) {
+  var P = {};
+  list.forEach(function (c) { c.scrutineers.forEach(function (s) { var k = s.name; (P[k] = P[k] || { s: s, c: [] }).c.push({ c: c, role: s.role }) }) });
+  var names = Object.keys(P).sort(function (a, b) { return a.split(" ").pop().localeCompare(b.split(" ").pop(), "pl") || a.localeCompare(b, "pl") });
+  if (!names.length) return '<p class="note">Brak przypisanych skrutinerów w wybranych turniejach.</p>';
+  return names.map(function (n) { var p = P[n];
+    return '<div class="card per"><h3>' + hl(n, q) + ' <span class="mu">' + esc(p.s.city) + (p.s.org ? " [" + esc(p.s.org) + "]" : "") + " · " + p.c.length + " " + plT(p.c.length) + "</span></h3><ul>"
+      + p.c.map(function (x) { var c = x.c, v = c.venues[0]; return "<li><b>" + range(c) + "</b> – " + hl(c.city, q) + (v ? ', <span class="mu">' + esc(v.name) + "</span>" : "") + " " + roleTag(x.role) + "</li>" }).join("") + "</ul></div>" }).join("");
+}
+
+/* ===== Moje turnieje ===== */
+var DEF_ME = "Rafał Kowalewski", DEF_HOME = { label: "Warszawa", q: "Warszawa", lat: 52.2297, lng: 21.0122 };
+function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l").replace(/\s+/g, " ").trim() }
+function getMe() { return ls("turnieje_me") || DEF_ME }
+function getHome() { try { return JSON.parse(ls("turnieje_home")) || DEF_HOME } catch (e) { return DEF_HOME } }
+function homeInfo() { var h = getHome(); $("homeinfo").innerHTML = h.lat ? '<span class="ok">✓ Położenie domu: ' + esc(h.label) + "</span>" : '<span class="none">Nie ustalono położenia domu.</span>' }
+$("me").value = getMe(); $("home").value = getHome().q || getHome().label; homeInfo();
+function saveMe() {
+  var me = $("me").value.trim(), q = $("home").value.trim(), h = getHome();
+  ls("turnieje_me", me || DEF_ME);
+  if (!q || q === h.q) { homeInfo(); mine(); return }
+  $("homeinfo").textContent = "Szukam adresu…";
+  fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pl&q=" + encodeURIComponent(q), { headers: { "Accept-Language": "pl" } })
+    .then(function (r) { return r.json() })
+    .then(function (j) {
+      if (!j[0]) { $("homeinfo").innerHTML = '<span class="none">Nie znaleziono adresu „' + esc(q) + '”. Spróbuj wpisać inaczej, np. samą miejscowość.</span>'; return }
+      ls("turnieje_home", JSON.stringify({ label: j[0].display_name.split(",").slice(0, 3).join(","), q: q, lat: +j[0].lat, lng: +j[0].lon })); homeInfo(); mine();
+    })
+    .catch(function () { $("homeinfo").innerHTML = '<span class="none">Brak połączenia z serwisem map – spróbuj ponownie później.</span>' });
+}
+function hav(a, b) { var R = 6371, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lng - a.lng) * r, x = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)) }
+function hm(sec) { var m = Math.round(sec / 60), h = Math.floor(m / 60); return (h ? h + " h " : "") + String(m % 60).padStart(h ? 2 : 1, "0") + " min" }
+function km(x) { return Math.round(x).toLocaleString("pl-PL") + " km" }
+var RQ = Promise.resolve();
+function road(a, b) { // trasa samochodem (OSRM), zapamiętywana na urządzeniu
+  var k = "trasa:" + a.lat.toFixed(4) + "," + a.lng.toFixed(4) + ">" + b.lat.toFixed(4) + "," + b.lng.toFixed(4), c = ls(k);
+  if (c) { try { return Promise.resolve(JSON.parse(c)) } catch (e) { } }
+  RQ = RQ.then(function () {
+    return fetch("https://router.project-osrm.org/route/v1/driving/" + a.lng + "," + a.lat + ";" + b.lng + "," + b.lat + "?overview=false")
+      .then(function (r) { return r.json() }).then(function (j) { if (!j.routes || !j.routes[0]) throw 0; var o = { km: j.routes[0].distance / 1000, s: j.routes[0].duration }; ls(k, JSON.stringify(o)); return o })
+      .catch(function () { return null });
+  });
+  return RQ;
+}
+function myRole(c, me) { var n = norm(me); for (var i = 0; i < c.scrutineers.length; i++) if (norm(c.scrutineers[i].name) === n) return c.scrutineers[i].role || "Skrutiner"; return null }
+function gmaps(h, v) { return "https://www.google.com/maps/dir/?api=1&origin=" + h.lat + "," + h.lng + "&destination=" + v.lat + "," + v.lng + "&travelmode=driving" }
+function mine() {
+  if (!D) return;
+  var me = getMe(), h = getHome(), t = today();
+  var my = D.comps.filter(function (c) { return myRole(c, me) }).sort(function (a, b) { return a.dateStart.localeCompare(b.dateStart) });
+  var up = my.filter(function (c) { return (c.dateEnd || c.dateStart) >= t }), past = my.filter(function (c) { return (c.dateEnd || c.dateStart) < t }).reverse();
+  var card = function (c) {
+    var v = c.venues.filter(function (x) { return x.lat })[0] || c.venues[0], role = myRole(c, me), others = c.scrutineers.filter(function (s) { return norm(s.name) !== norm(me) }), d = pd(c.dateStart), days = Math.round((d - pd(t)) / 864e5);
+    return '<div class="card"><div class="when">' + DN[d.getDay()] + " " + range(c) + (days > 0 ? ' <span class="mu">· za ' + days + " " + (days === 1 ? "dzień" : "dni") + "</span>" : days === 0 ? ' <span class="mu">· dziś</span>' : "") + "</div>"
+      + '<div class="city">' + esc(c.city) + " " + roleTag(role) + "</div>"
+      + (v && (v.name || v.address) ? '<div class="ven">' + esc(v.name) + (v.address ? ", " + esc(v.address) : "") + (v.zip || v.city ? ", " + esc((v.zip + " " + v.city).trim()) : "") + "</div>" : "")
+      + '<div class="nm">' + esc(c.name) + "</div>"
+      + (others.length ? '<div class="who">Razem z: ' + others.map(function (s) { return esc(s.name) + (s.role ? " (" + esc(s.role.toLowerCase()) + ")" : "") }).join(", ") + "</div>" : "")
+      + '<div class="dist" data-id="' + c.id + '">' + (v && v.lat && h.lat ? '<b>≈ ' + km(hav(h, v)) + '</b><span class="mu">w linii prostej · liczę trasę…</span>' : '<span class="none">Brak położenia sali – odległości nie da się policzyć.</span>') + "</div>"
+      + '<div class="lnk">' + (v && v.lat && h.lat ? '<a href="' + gmaps(h, v) + '" target="_blank" rel="noopener">Trasa w Mapach Google</a>' : "") + (c.judgesUrl ? '<a href="' + esc(c.judgesUrl) + '" target="_blank" rel="noopener">Sędziowie i skrutinerzy</a>' : "") + (c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">Strona turnieju</a>' : "") + "</div></div>";
+  };
+  var hd = '<div class="sum"><div><span>Skrutiner</span><b style="font-size:16px">' + esc(me) + '</b></div><div><span>Nadchodzące turnieje</span><b>' + up.length + '</b></div><div><span>Razem w obie strony</span><b id="tot">…</b></div></div>';
+  if (!my.length) { $("mine").innerHTML = hd + '<p class="note">W kalendarzu nie ma turniejów z przypisanym skrutinerem „' + esc(me) + '”. Sprawdź pisownię nazwiska w zakładce „Strona źródłowa” albo poczekaj na opublikowanie obsady.</p>'; $("tot").textContent = "0 km"; return }
+  $("mine").innerHTML = hd + (up.length ? up.map(card).join("") : '<p class="note">Brak nadchodzących turniejów.</p>')
+    + (past.length ? '<details class="past"><summary>Turnieje, które już się odbyły (' + past.length + ")</summary>" + past.map(card).join("") + "</details>" : "");
+  var sum = 0, cnt = 0, approx = false, pend = up.length;
+  if (!pend) $("tot").textContent = "0 km";
+  my.forEach(function (c) {
+    var v = c.venues.filter(function (x) { return x.lat })[0], el = document.querySelector('.dist[data-id="' + c.id + '"]'), isUp = up.indexOf(c) >= 0;
+    var done = function (x, ap) { if (!isUp) return; sum += x; if (ap) approx = true; if (--pend === 0) $("tot").textContent = (approx ? "≈ " : "") + km(sum * 2) };
+    if (!v || !h.lat) { done(0, true); return }
+    road(h, v).then(function (r) {
+      if (!el) return;
+      if (r) { el.innerHTML = "<b>" + km(r.km) + '</b><span>drogą · ok. ' + hm(r.s) + ' jazdy</span><span class="mu">w jedną stronę · ' + km(hav(h, v)) + " w linii prostej</span>"; done(r.km) }
+      else { el.innerHTML = "<b>≈ " + km(hav(h, v)) + '</b><span class="mu">w linii prostej (trasa drogowa chwilowo niedostępna)</span>'; done(hav(h, v) * 1.25, true) }
+    });
+  });
+}
+
+load(false);
+if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register("../../sw.js", { scope: "../../" }).catch(function () {});
+</script>
+</body>
+</html>

@@ -8,6 +8,12 @@
 <meta name="theme-color" content="#7a2faa">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<script>
+/* Przechwycenie gotowości do instalacji jak najwcześniej, żeby jej nie przegapić */
+window.__dp = null;
+addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); window.__dp = e; document.dispatchEvent(new Event("dp")) });
+if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(function () {});
+</script>
 <style>
 :root{--bg:#f4f5f2;--card:#fff;--tx:#1c1c1a;--mu:#6b6b66;--bd:#dcdcd6;--ac:#7a2faa}
 @media(prefers-color-scheme:dark){:root{--bg:#161716;--card:#222321;--tx:#ececE8;--mu:#a0a09a;--bd:#383936;--ac:#6ea0f0}}
@@ -19,6 +25,8 @@ h1{font-size:24px;margin:0}
 .sub{color:var(--mu);margin:2px 0 0;font-size:14px}
 .ib{font:inherit;font-weight:600;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .ib svg{width:18px;height:18px}
+.ib:disabled{opacity:.6;cursor:default}
+.ibox .sm{color:var(--mu);font-size:13px;margin:0 0 6px}
 .iov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.iov[hidden]{display:none}
 .ibox{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;max-width:440px;width:100%;font-size:14px}
 .ibox h2{margin:0 0 8px;font-size:18px}.ibox ol{padding-left:20px;margin:8px 0}.ibox li{margin:5px 0}
@@ -71,25 +79,27 @@ if (standalone) document.getElementById("help").style.display = "none";
 
 /* ===== Instalacja aplikacji ===== */
 (function () {
-  var ib = document.getElementById("ib"), dp = null;
+  var ib = $("ib"), lbl = ib.lastChild;
   var isInst = function () { return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true };
   if (isInst()) { ib.style.display = "none"; return }
-  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); dp = e });
-  window.addEventListener("appinstalled", function () { ib.style.display = "none"; document.getElementById("iov").hidden = true });
+  var ready = function () { ib.disabled = false; lbl.textContent = "Zainstaluj aplikację" };
+  if (window.__dp) ready();
+  else { ib.disabled = true; lbl.textContent = "Przygotowuję instalację…"; document.addEventListener("dp", ready); setTimeout(function () { if (ib.disabled) ready() }, 6000) }
+  window.addEventListener("appinstalled", function () { window.__dp = null; lbl.textContent = "Zainstalowano ✓"; ib.disabled = true; $("iov").hidden = true });
   ib.addEventListener("click", function () {
-    if (dp) { dp.prompt(); dp.userChoice.then(function (c) { if (c.outcome === "accepted") ib.style.display = "none"; dp = null }); return }
-    var ua = navigator.userAgent, b = document.getElementById("iob"), steps;
-    if (!/^https:/.test(location.protocol) && !/^localhost$|^127\./.test(location.hostname)) steps = "<p>Instalacja działa ze strony opublikowanej na GitHubie (adres zaczynający się od https://…github.io/). Otwórz aplikację pod tym adresem i kliknij ten przycisk ponownie.</p>";
-    else if (/iPhone|iPad|iPod/.test(ua)) steps = "<ol><li>Otwórz tę stronę w <b>Safari</b>.</li><li>Stuknij <b>Udostępnij</b> (kwadrat ze strzałką).</li><li>Wybierz <b>Do ekranu początkowego</b> → <b>Dodaj</b>.</li></ol>";
-    else if (/Android/.test(ua)) steps = "<ol><li>Otwórz tę stronę w <b>Chrome</b>.</li><li>Stuknij menu <b>⋮</b> w prawym górnym rogu.</li><li>Wybierz <b>Zainstaluj aplikację</b> (albo <b>Dodaj do ekranu głównego</b> → <b>Zainstaluj</b>).</li></ol><p>Jeśli przycisk nie otworzył okna instalacji, odśwież stronę i poczekaj kilka sekund – Chrome pozwala na instalację po chwili od wejścia.</p>";
-    else if (/Edg\//.test(ua)) steps = "<ol><li>Kliknij menu <b>⋯</b> w prawym górnym rogu Edge.</li><li>Wybierz <b>Aplikacje</b> → <b>Zainstaluj tę witrynę jako aplikację</b>.</li></ol>";
-    else if (/Firefox/.test(ua)) steps = "<p>Firefox nie instaluje aplikacji internetowych. Otwórz tę stronę w <b>Chrome</b> lub <b>Edge</b> i kliknij ten przycisk ponownie.</p>";
-    else steps = "<ol><li>Kliknij ikonę <b>instalacji</b> na końcu paska adresu Chrome (monitor ze strzałką)</li><li>albo menu <b>⋮</b> → <b>Przesyłaj, zapisz i udostępnij</b> → <b>Zainstaluj stronę jako aplikację</b>.</li></ol>";
-    b.innerHTML = steps; document.getElementById("iov").hidden = false;
+    var dp = window.__dp;
+    if (dp) { dp.prompt(); dp.userChoice.then(function (c) { window.__dp = null; if (c.outcome === "accepted") { lbl.textContent = "Zainstalowano ✓"; ib.disabled = true } }); return }
+    var ua = navigator.userAgent, steps, why = '<p class="sm">Przeglądarka nie pozwoliła uruchomić instalacji jednym kliknięciem – zwykle dlatego, że aplikacja jest już zainstalowana na tym urządzeniu albo okno instalacji zostało wcześniej zamknięte. Wtedy zainstaluj ją ręcznie:</p>';
+    if (!/^https:/.test(location.protocol) && !/^localhost$|^127\./.test(location.hostname)) { steps = "<p>Instalacja działa ze strony opublikowanej na GitHubie (adres https://…github.io/…). Otwórz stronę pod tym adresem i kliknij przycisk ponownie.</p>"; why = "" }
+    else if (/iPhone|iPad|iPod/.test(ua)) { why = '<p class="sm">Na iPhonie Safari nie pozwala instalować jednym przyciskiem:</p>'; steps = "<ol><li>Stuknij <b>Udostępnij</b> (kwadrat ze strzałką).</li><li>Wybierz <b>Do ekranu początkowego</b> → <b>Dodaj</b>.</li></ol>" }
+    else if (/Firefox/.test(ua)) { why = ""; steps = "<p>Firefox nie instaluje aplikacji. Otwórz tę stronę w <b>Chrome</b> lub <b>Edge</b> i kliknij przycisk ponownie.</p>" }
+    else if (/Android/.test(ua)) steps = "<ol><li>Stuknij menu <b>⋮</b> w prawym górnym rogu Chrome.</li><li>Wybierz <b>Zainstaluj aplikację</b> (albo <b>Dodaj do ekranu głównego</b> → <b>Zainstaluj</b>).</li></ol>";
+    else if (/Edg\//.test(ua)) steps = "<ol><li>Menu <b>⋯</b> → <b>Aplikacje</b> → <b>Zainstaluj tę witrynę jako aplikację</b>.</li></ol>";
+    else steps = "<ol><li>Kliknij ikonę instalacji na końcu paska adresu Chrome</li><li>albo menu <b>⋮</b> → <b>Przesyłaj, zapisz i udostępnij</b> → <b>Zainstaluj stronę jako aplikację</b>.</li></ol>";
+    $("iob").innerHTML = why + steps; $("iov").hidden = false;
   });
 })();
 
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 </script>
 </body>
 </html>

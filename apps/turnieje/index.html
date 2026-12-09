@@ -84,7 +84,7 @@ details.past{margin-top:18px}details.past summary{cursor:pointer;font-weight:600
 <body>
 <main>
 <a class="home" href="../../">← Wszystkie aplikacje</a>
-<div class="top"><h1>Turnieje i skrutinerzy</h1><button class="ib" id="ib" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Zainstaluj aplikację</button></div>
+<h1>Turnieje i skrutinerzy</h1>
 
 <nav class="tabs"><button id="t1" onclick="tab(1)">Strona źródłowa</button><button id="t2" onclick="tab(2)">Turnieje i skrutinerzy</button><button id="t3" class="on" onclick="tab(3)">Moje turnieje</button><button id="t4" onclick="tab(4)">Kalendarz</button></nav>
 
@@ -138,7 +138,6 @@ details.past{margin-top:18px}details.past summary{cursor:pointer;font-weight:600
 <div id="out"><p class="note">Wczytywanie…</p></div>
 </div>
 </main>
-<div class="iov" id="iov" hidden><div class="ibox" role="dialog" aria-modal="true" aria-labelledby="iot"><button class="x" onclick="$('iov').hidden=true" aria-label="Zamknij">×</button><h2 id="iot">Zainstaluj aplikację</h2><div id="iob"></div></div></div>
 
 <script>
 var DEF = "https://polskitaniec.org/169,kalendarz", D = null;
@@ -288,25 +287,6 @@ function mine() {
   });
 }
 
-/* ===== Instalacja aplikacji ===== */
-(function () {
-  var ib = document.getElementById("ib"), dp = null;
-  var isInst = function () { return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true };
-  if (isInst()) { ib.style.display = "none"; return }
-  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); dp = e });
-  window.addEventListener("appinstalled", function () { ib.style.display = "none"; document.getElementById("iov").hidden = true });
-  ib.addEventListener("click", function () {
-    if (dp) { dp.prompt(); dp.userChoice.then(function (c) { if (c.outcome === "accepted") ib.style.display = "none"; dp = null }); return }
-    var ua = navigator.userAgent, b = document.getElementById("iob"), steps;
-    if (!/^https:/.test(location.protocol) && !/^localhost$|^127\./.test(location.hostname)) steps = "<p>Instalacja działa ze strony opublikowanej na GitHubie (adres zaczynający się od https://…github.io/). Otwórz aplikację pod tym adresem i kliknij ten przycisk ponownie.</p>";
-    else if (/iPhone|iPad|iPod/.test(ua)) steps = "<ol><li>Otwórz tę stronę w <b>Safari</b>.</li><li>Stuknij <b>Udostępnij</b> (kwadrat ze strzałką).</li><li>Wybierz <b>Do ekranu początkowego</b> → <b>Dodaj</b>.</li></ol>";
-    else if (/Android/.test(ua)) steps = "<ol><li>Otwórz tę stronę w <b>Chrome</b>.</li><li>Stuknij menu <b>⋮</b> w prawym górnym rogu.</li><li>Wybierz <b>Zainstaluj aplikację</b> (albo <b>Dodaj do ekranu głównego</b> → <b>Zainstaluj</b>).</li></ol><p>Jeśli przycisk nie otworzył okna instalacji, odśwież stronę i poczekaj kilka sekund – Chrome pozwala na instalację po chwili od wejścia.</p>";
-    else if (/Edg\//.test(ua)) steps = "<ol><li>Kliknij menu <b>⋯</b> w prawym górnym rogu Edge.</li><li>Wybierz <b>Aplikacje</b> → <b>Zainstaluj tę witrynę jako aplikację</b>.</li></ol>";
-    else if (/Firefox/.test(ua)) steps = "<p>Firefox nie instaluje aplikacji internetowych. Otwórz tę stronę w <b>Chrome</b> lub <b>Edge</b> i kliknij ten przycisk ponownie.</p>";
-    else steps = "<ol><li>Kliknij ikonę <b>instalacji</b> na końcu paska adresu Chrome (monitor ze strzałką)</li><li>albo menu <b>⋮</b> → <b>Przesyłaj, zapisz i udostępnij</b> → <b>Zainstaluj stronę jako aplikację</b>.</li></ol>";
-    b.innerHTML = steps; document.getElementById("iov").hidden = false;
-  });
-})();
 
 /* ===== Kalendarz ===== */
 var MN = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"], CY = null, CMo = null;

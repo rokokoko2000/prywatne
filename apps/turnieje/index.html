@@ -50,6 +50,14 @@ input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid 
 .per h3{font-size:16px;margin:0}
 .per ul{margin:6px 0 0;padding-left:18px}.per li{margin:3px 0;font-size:14px}
 mark{background:#ffe58a;color:inherit;border-radius:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.top h1{margin:0}
+.ib{font:inherit;font-weight:600;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.ib svg{width:18px;height:18px}
+.iov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.iov[hidden]{display:none}
+.ibox{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;max-width:440px;width:100%;font-size:14px}
+.ibox h2{margin:0 0 8px;font-size:18px}.ibox ol{padding-left:20px;margin:8px 0}.ibox li{margin:5px 0}
+.ibox .x{float:right;background:none;border:0;font-size:22px;line-height:1;color:var(--mu);cursor:pointer}
+
 .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
 .sum div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.sum b{display:block;font-size:20px}.sum span{font-size:12px;color:var(--mu)}
 .dist{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd)}
@@ -58,14 +66,27 @@ mark{background:#ffe58a;color:inherit;border-radius:2px}
 .who{font-size:13px;color:var(--mu);margin-top:4px}
 details.past{margin-top:18px}details.past summary{cursor:pointer;font-weight:600;margin-bottom:8px}
 .ok{color:var(--ok);font-size:13px}
+.calh{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}.calh h2{margin:0;min-width:150px;text-align:center;font-size:18px;text-transform:capitalize}
+.calh .btn{padding:8px 14px;min-width:44px}
+.cal{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--card);border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.cal th{font-size:12px;color:var(--mu);font-weight:600;padding:8px 2px;text-align:center;border-bottom:1px solid var(--bd)}
+.cal td{vertical-align:top;height:86px;padding:4px;border:1px solid var(--bd)}
+.cal td.we{background:rgba(127,127,127,.05)}.cal td.out{opacity:.4}
+.cal .dn{font-size:12px;font-weight:600;color:var(--mu)}
+.cal td.td .dn{display:inline-block;background:var(--ac);color:#fff;border-radius:999px;padding:0 6px}
+.ev{display:block;width:100%;text-align:left;margin-top:3px;background:var(--ac);color:#fff;border:0;border-radius:5px;padding:3px 5px;font:600 11px/1.25 inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev small{display:block;font-weight:400;opacity:.9}
+.ev.m{box-shadow:inset 0 0 0 2px #ffd60a}
+.ev.past{opacity:.55}
+@media(max-width:520px){.cal td{height:70px;padding:2px}.ev{font-size:10px;padding:2px 3px}}
 </style>
 </head>
 <body>
 <main>
 <a class="home" href="../../">← Wszystkie aplikacje</a>
-<h1>Turnieje i skrutinerzy</h1>
+<div class="top"><h1>Turnieje i skrutinerzy</h1><button class="ib" id="ib" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Zainstaluj aplikację</button></div>
 
-<nav class="tabs"><button id="t1" onclick="tab(1)">Strona źródłowa</button><button id="t3" class="on" onclick="tab(3)">Moje turnieje</button><button id="t2" onclick="tab(2)">Turnieje i skrutinerzy</button></nav>
+<nav class="tabs"><button id="t1" onclick="tab(1)">Strona źródłowa</button><button id="t2" onclick="tab(2)">Turnieje i skrutinerzy</button><button id="t3" class="on" onclick="tab(3)">Moje turnieje</button><button id="t4" onclick="tab(4)">Kalendarz</button></nav>
 
 <div class="pn" id="p1">
 <section>
@@ -102,6 +123,12 @@ details.past{margin-top:18px}details.past summary{cursor:pointer;font-weight:600
 <div id="mine"><p class="note">Wczytywanie…</p></div>
 </div>
 
+<div class="pn" id="p4">
+<div class="calh"><button class="btn g" onclick="cm(-1)" aria-label="Poprzedni miesiąc">‹</button><h2 id="calt"></h2><button class="btn g" onclick="cm(1)" aria-label="Następny miesiąc">›</button><button class="btn g" onclick="cmToday()">Dziś</button></div>
+<table class="cal"><thead><tr><th>Pn</th><th>Wt</th><th>Śr</th><th>Cz</th><th>Pt</th><th>So</th><th>Nd</th></tr></thead><tbody id="calb"></tbody></table>
+<p class="note" id="caln"></p>
+</div>
+
 <div class="pn" id="p2">
 <div class="bar">
   <label>Szukaj (miasto, turniej, skrutiner)<input id="q" type="search" oninput="draw()"></label>
@@ -111,12 +138,13 @@ details.past{margin-top:18px}details.past summary{cursor:pointer;font-weight:600
 <div id="out"><p class="note">Wczytywanie…</p></div>
 </div>
 </main>
+<div class="iov" id="iov" hidden><div class="ibox" role="dialog" aria-modal="true" aria-labelledby="iot"><button class="x" onclick="$('iov').hidden=true" aria-label="Zamknij">×</button><h2 id="iot">Zainstaluj aplikację</h2><div id="iob"></div></div></div>
 
 <script>
 var DEF = "https://polskitaniec.org/169,kalendarz", D = null;
 var $ = function (i) { return document.getElementById(i) };
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] }) }
-function tab(k) { if (k === 3) mine(); [1, 2, 3].forEach(function (i) { $("p" + i).classList.toggle("on", i === k); $("t" + i).classList.toggle("on", i === k) }) }
+function tab(k) { if (k === 3) mine(); if (k === 4) cal(); [1, 2, 3, 4].forEach(function (i) { $("p" + i).classList.toggle("on", i === k); $("t" + i).classList.toggle("on", i === k) }) }
 
 /* adres strony */
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { } }
@@ -139,7 +167,7 @@ function load(force) {
   $("info").textContent = "Wczytywanie…";
   fetch("../../data/turnieje.json" + (force ? "?t=" + Date.now() : ""), { cache: force ? "no-store" : "default" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() })
-    .then(function (d) { D = d; info(); names(); draw(); mine() })
+    .then(function (d) { D = d; info(); names(); draw(); mine(); cal() })
     .catch(function (e) { $("info").textContent = "Nie udało się wczytać danych (" + e.message + ")."; $("out").innerHTML = '<p class="none">Brak danych. Sprawdź połączenie z internetem.</p>' });
 }
 function names() { var set = {}; D.comps.forEach(function (c) { c.scrutineers.forEach(function (s) { set[s.name] = 1 }) }); $("names").innerHTML = Object.keys(set).sort(function (a, b) { return a.localeCompare(b, "pl") }).map(function (n) { return '<option value="' + esc(n) + '">' }).join("") }
@@ -234,7 +262,7 @@ function mine() {
   var up = my.filter(function (c) { return (c.dateEnd || c.dateStart) >= t }), past = my.filter(function (c) { return (c.dateEnd || c.dateStart) < t }).reverse();
   var card = function (c) {
     var v = c.venues.filter(function (x) { return x.lat })[0] || c.venues[0], role = myRole(c, me), others = c.scrutineers.filter(function (s) { return norm(s.name) !== norm(me) }), d = pd(c.dateStart), days = Math.round((d - pd(t)) / 864e5);
-    return '<div class="card"><div class="when">' + DN[d.getDay()] + " " + range(c) + (days > 0 ? ' <span class="mu">· za ' + days + " " + (days === 1 ? "dzień" : "dni") + "</span>" : days === 0 ? ' <span class="mu">· dziś</span>' : "") + "</div>"
+    return '<div class="card" id="mc-' + c.id + '"><div class="when">' + DN[d.getDay()] + " " + range(c) + (days > 0 ? ' <span class="mu">· za ' + days + " " + (days === 1 ? "dzień" : "dni") + "</span>" : days === 0 ? ' <span class="mu">· dziś</span>' : "") + "</div>"
       + '<div class="city">' + esc(c.city) + " " + roleTag(role) + "</div>"
       + (v && (v.name || v.address) ? '<div class="ven">' + esc(v.name) + (v.address ? ", " + esc(v.address) : "") + (v.zip || v.city ? ", " + esc((v.zip + " " + v.city).trim()) : "") + "</div>" : "")
       + '<div class="nm">' + esc(c.name) + "</div>"
@@ -256,6 +284,66 @@ function mine() {
       if (!el) return;
       if (r) { el.innerHTML = "<b>" + km(r.km) + '</b><span>drogą · ok. ' + hm(r.s) + ' jazdy</span><span class="mu">w jedną stronę · ' + km(hav(h, v)) + " w linii prostej</span>"; done(r.km) }
       else { el.innerHTML = "<b>≈ " + km(hav(h, v)) + '</b><span class="mu">w linii prostej (trasa drogowa chwilowo niedostępna)</span>'; done(hav(h, v) * 1.25, true) }
+    });
+  });
+}
+
+/* ===== Instalacja aplikacji ===== */
+(function () {
+  var ib = document.getElementById("ib"), dp = null;
+  var isInst = function () { return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true };
+  if (isInst()) { ib.style.display = "none"; return }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); dp = e });
+  window.addEventListener("appinstalled", function () { ib.style.display = "none"; document.getElementById("iov").hidden = true });
+  ib.addEventListener("click", function () {
+    if (dp) { dp.prompt(); dp.userChoice.then(function (c) { if (c.outcome === "accepted") ib.style.display = "none"; dp = null }); return }
+    var ua = navigator.userAgent, b = document.getElementById("iob"), steps;
+    if (!/^https:/.test(location.protocol) && !/^localhost$|^127\./.test(location.hostname)) steps = "<p>Instalacja działa ze strony opublikowanej na GitHubie (adres zaczynający się od https://…github.io/). Otwórz aplikację pod tym adresem i kliknij ten przycisk ponownie.</p>";
+    else if (/iPhone|iPad|iPod/.test(ua)) steps = "<ol><li>Otwórz tę stronę w <b>Safari</b>.</li><li>Stuknij <b>Udostępnij</b> (kwadrat ze strzałką).</li><li>Wybierz <b>Do ekranu początkowego</b> → <b>Dodaj</b>.</li></ol>";
+    else if (/Android/.test(ua)) steps = "<ol><li>Otwórz tę stronę w <b>Chrome</b>.</li><li>Stuknij menu <b>⋮</b> w prawym górnym rogu.</li><li>Wybierz <b>Zainstaluj aplikację</b> (albo <b>Dodaj do ekranu głównego</b> → <b>Zainstaluj</b>).</li></ol><p>Jeśli przycisk nie otworzył okna instalacji, odśwież stronę i poczekaj kilka sekund – Chrome pozwala na instalację po chwili od wejścia.</p>";
+    else if (/Edg\//.test(ua)) steps = "<ol><li>Kliknij menu <b>⋯</b> w prawym górnym rogu Edge.</li><li>Wybierz <b>Aplikacje</b> → <b>Zainstaluj tę witrynę jako aplikację</b>.</li></ol>";
+    else if (/Firefox/.test(ua)) steps = "<p>Firefox nie instaluje aplikacji internetowych. Otwórz tę stronę w <b>Chrome</b> lub <b>Edge</b> i kliknij ten przycisk ponownie.</p>";
+    else steps = "<ol><li>Kliknij ikonę <b>instalacji</b> na końcu paska adresu Chrome (monitor ze strzałką)</li><li>albo menu <b>⋮</b> → <b>Przesyłaj, zapisz i udostępnij</b> → <b>Zainstaluj stronę jako aplikację</b>.</li></ol>";
+    b.innerHTML = steps; document.getElementById("iov").hidden = false;
+  });
+})();
+
+/* ===== Kalendarz ===== */
+var MN = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień"], CY = null, CMo = null;
+function ymd(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") }
+function myList() { var me = getMe(); return D ? D.comps.filter(function (c) { return myRole(c, me) }) : [] }
+function calInit() { if (CY !== null) return; var t = today(), nx = myList().filter(function (c) { return (c.dateEnd || c.dateStart) >= t }).sort(function (a, b) { return a.dateStart.localeCompare(b.dateStart) })[0], d = nx ? pd(nx.dateStart) : new Date(); CY = d.getFullYear(); CMo = d.getMonth() }
+function cm(n) { CMo += n; if (CMo < 0) { CMo = 11; CY-- } if (CMo > 11) { CMo = 0; CY++ } cal() }
+function cmToday() { var d = new Date(); CY = d.getFullYear(); CMo = d.getMonth(); cal() }
+function openMine(id) { tab(3); setTimeout(function () { var e = $("mc-" + id); if (e) { e.scrollIntoView({ behavior: "smooth", block: "center" }); e.style.outline = "2px solid var(--ac)"; setTimeout(function () { e.style.outline = "" }, 1600) } }, 50) }
+function cal() {
+  if (!D) return; calInit();
+  var h = getHome(), t = today(), my = myList(), first = new Date(CY, CMo, 1), start = new Date(CY, CMo, 1 - ((first.getDay() + 6) % 7)), rows = "", inMonth = {};
+  $("calt").textContent = MN[CMo] + " " + CY;
+  for (var w = 0; w < 6; w++) {
+    var tr = "";
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7 + i), ds = ymd(d), out = d.getMonth() !== CMo;
+      var ev = my.filter(function (c) { return c.dateStart <= ds && ds <= (c.dateEnd || c.dateStart) });
+      if (!out) ev.forEach(function (c) { inMonth[c.id] = c });
+      tr += '<td class="' + [out ? "out" : "", i > 4 ? "we" : "", ds === t ? "td" : ""].join(" ").trim() + '"><span class="dn">' + d.getDate() + "</span>"
+        + ev.map(function (c) { var v = c.venues.filter(function (x) { return x.lat })[0], role = myRole(c, getMe());
+          return '<button class="ev' + (/główny/i.test(role) ? " m" : "") + ((c.dateEnd || c.dateStart) < t ? " past" : "") + '" title="' + esc(c.name + " – " + role) + '" onclick="openMine(' + c.id + ')">' + esc(c.city.replace(/\s+k\.\s+.*/, "")) + '<small class="ck" data-id="' + c.id + '">' + (v && h.lat ? "≈" + km(hav(h, v)) : "") + "</small></button>" }).join("") + "</td>";
+    }
+    rows += "<tr>" + tr + "</tr>";
+    if (new Date(start.getFullYear(), start.getMonth(), start.getDate() + (w + 1) * 7).getMonth() !== CMo && w >= 3) break;
+  }
+  $("calb").innerHTML = rows;
+  var list = Object.keys(inMonth).map(function (k) { return inMonth[k] }), sum = 0, pend = list.length, approx = false;
+  var note = function () { $("caln").innerHTML = list.length ? "W tym miesiącu: <b>" + list.length + " " + plT(list.length) + "</b> · razem <b>" + (approx ? "≈ " : "") + km(sum * 2) + "</b> w obie strony. Żółta ramka – główny skrutiner. Kliknij turniej, aby zobaczyć szczegóły." : "W tym miesiącu nie masz turniejów." };
+  note();
+  list.forEach(function (c) {
+    var v = c.venues.filter(function (x) { return x.lat })[0];
+    if (!v || !h.lat) { approx = true; if (--pend === 0) note(); return }
+    road(h, v).then(function (r) {
+      document.querySelectorAll('.ck[data-id="' + c.id + '"]').forEach(function (e) { e.textContent = r ? km(r.km) : "≈" + km(hav(h, v)) });
+      if (r) sum += r.km; else { sum += hav(h, v) * 1.25; approx = true }
+      if (--pend === 0) note();
     });
   });
 }
